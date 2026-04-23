@@ -1,0 +1,1 @@
+"""TrustX schema models."""

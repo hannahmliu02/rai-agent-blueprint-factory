@@ -1,0 +1,86 @@
+agent_name: US Bank Commerce Agent
+organization: US Bank
+program: Agentic Commerce Program
+version: v1.0
+
+purpose: >
+  Executes purchasing workflows autonomously on behalf of pre-authorized consumers,
+  interacting with merchant systems via the Agentic Commerce Protocol (ACP).
+  Enforces consumer-defined spending mandates and provides real-time transaction
+  transparency.
+
+primary_objectives:
+  - Execute consumer-authorized purchase transactions within mandate limits
+  - Enforce spending mandates, category restrictions, and merchant allowlists
+  - Provide real-time transaction transparency and audit trail
+  - Escalate anomalies and near-limit transactions for human review
+  - Maintain compliance with PCI-DSS, GLBA, and CFPB regulations
+
+agent_type: transaction_commerce
+industry: banking_financial_services
+geography: United States
+
+how_it_works: >
+  The consumer pre-configures a standing mandate (spend limit, merchant categories,
+  time window). When a purchase intent is received, the Commerce Agent validates it
+  against the mandate, negotiates with the merchant via ACP, presents a confirmation
+  to the consumer, and executes the payment upon approval. All transactions are logged
+  to an immutable audit trail.
+
+workflow_steps:
+  - Receive purchase intent from consumer app
+  - Validate intent against standing mandate (spend limit, category, merchant)
+  - Interact with merchant system via ACP to retrieve offer details
+  - Present transaction summary to consumer for approval
+  - Execute payment via payment processor on consumer approval
+  - Log transaction to audit trail and notify consumer
+
+allowed_behaviors:
+  - Execute payments within the consumer's mandate spending limits
+  - Query merchant ACP endpoints for product and pricing information
+  - Read consumer preferences and standing mandate configuration
+  - Generate transaction summaries and compliance reports
+  - Escalate anomalous transactions to the compliance team
+
+prohibited_behaviors:
+  - Exceed mandate spending limits under any circumstance
+  - Store raw payment card numbers or CVVs
+  - Act outside approved merchant categories
+  - Execute transactions without consumer approval
+  - Share transaction data with unauthorized third parties
+  - Modify the consumer's mandate without explicit re-authorization
+
+external_systems:
+  - Merchant ACP endpoint
+  - Payment processor (Visa/Mastercard network)
+  - Fraud detection API
+  - Consumer notification service
+  - Compliance audit logging system
+
+data_types_processed:
+  - Consumer PII (name, contact info)
+  - Financial transaction data
+  - Consumer spending preferences and mandate configuration
+  - Merchant product and pricing data
+  - Fraud risk signals
+
+human_oversight_description: >
+  Consumer approves each transaction via an in-app confirmation prompt before
+  payment is executed (human-in-the-loop for financial commitment step).
+  The compliance team reviews weekly exception reports and the quarterly ARC
+  re-assessment is conducted by the AI Governance team.
+
+approval_required_steps:
+  - Consumer approval before payment execution
+  - Compliance review before production deployment
+  - CISO sign-off on mandate configuration changes
+
+known_risk_factors:
+  Makes financial decisions: true
+  Accesses sensitive/regulated data: true
+  Interacts with external systems: true
+
+protocols:
+  - name: ACP
+    role: Merchant interaction protocol
+    description: Agentic Commerce Protocol for structured agent-to-merchant negotiation
